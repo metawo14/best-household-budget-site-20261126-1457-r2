@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Anggaran rumah tangga Keluarga Mahendra: pemasukan, pengeluaran, batas anggaran, aturan 50/30/20, tujuan tabungan, dan laporan bulanan. Bekerja offline.">
+<title>Anggaran Keluarga Mahendra — November 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4d'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='bold' text-anchor='middle' fill='%23f3d9a8'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#konten">Lewati ke isi</a>
+
+<header class="site-header">
+  <div class="wrap header-grid">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <div>
+        <h1>Anggaran Keluarga Mahendra</h1>
+        <p class="brand-sub">Andi, Sari, dan dua anak &middot; Rupiah &middot; <span id="label-bulan-aktif">November 2026</span></p>
+      </div>
+    </div>
+    <div class="month-switch no-print" role="group" aria-label="Pilih bulan aktif">
+      <button type="button" class="month-btn is-active" data-bulan="2026-11">November 2026</button>
+      <button type="button" class="month-btn" data-bulan="2026-10">Oktober 2026</button>
+    </div>
+  </div>
+  <nav class="site-nav no-print" aria-label="Bagian situs">
+    <div class="wrap nav-scroll">
+      <a href="#ringkasan" data-panel="ringkasan">Ringkasan</a>
+      <a href="#transaksi" data-panel="transaksi">Pemasukan &amp; Pengeluaran</a>
+      <a href="#anggaran" data-panel="anggaran">Anggaran</a>
+      <a href="#rasio" data-panel="rasio">50/30/20</a>
+      <a href="#tujuan" data-panel="tujuan">Tujuan Tabungan</a>
+      <a href="#laporan" data-panel="laporan">Laporan</a>
+    </div>
+  </nav>
+</header>
+
+<main id="konten" class="wrap">
+
+  <!-- RINGKASAN -->
+  <section id="ringkasan" class="panel" aria-labelledby="judul-ringkasan">
+    <div class="section-head">
+      <div>
+        <h2 id="judul-ringkasan">Ringkasan bulan</h2>
+        <p class="muted">Gambaran cepat kondisi keuangan keluarga pada <strong id="ringkasan-bulan">November 2026</strong>.</p>
+      </div>
+      <div class="head-actions no-print">
+        <button type="button" class="btn btn-ghost" id="btn-ke-transaksi">Catat transaksi</button>
+        <button type="button" class="btn btn-ghost" id="btn-cetak-ringkas">Cetak laporan</button>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <article class="stat-card">
+        <p class="stat-label">Total pemasukan</p>
+        <p class="stat-value" id="stat-masuk">Rp 0</p>
+        <p class="stat-note" id="stat-masuk-note">&nbsp;</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Total pengeluaran</p>
+        <p class="stat-value" id="stat-keluar">Rp 0</p>
+        <p class="stat-note" id="stat-keluar-note">&nbsp;</p>
+      </article>
+      <article class="stat-card stat-card-accent">
+        <p class="stat-label">Sisa uang</p>
+        <p class="stat-value" id="stat-sisa">Rp 0</p>
+        <p class="stat-note" id="stat-sisa-note">&nbsp;</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Pemakaian anggaran</p>
+        <p class="stat-value" id="stat-pakai">0%</p>
+        <div class="bar bar-lg" aria-hidden="true"><span id="stat-pakai-bar" style="width:0%"></span></div>
+        <p class="stat-note" id="stat-pakai-note">&nbsp;</p>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <article class="card">
+        <h3>Tiga pengeluaran terbesar</h3>
+        <ol class="top-list" id="top-list"></ol>
+        <p class="muted small">Dihitung dari transaksi pengeluaran bulan aktif.</p>
+      </article>
+
+      <article class="card">
+        <h3>Dibanding Oktober 2026</h3>
+        <ul class="compare-list" id="compare-list"></ul>
+        <p class="muted small" id="compare-note"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRANSAKSI -->
+  <section id="transaksi" class="panel" aria-labelledby="judul-transaksi" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="judul-transaksi">Pemasukan &amp; pengeluaran</h2>
+        <p class="muted">Catat, ubah, dan hapus transaksi. Semua tersimpan di browser ini.</p>
+      </div>
+      <div class="head-actions no-print">
+        <button type="button" class="btn btn-ghost" id="btn-csv-transaksi">Ekspor CSV</button>
+      </div>
+    </div>
+
+    <form id="form-transaksi" class="card form-grid no-print" autocomplete="off">
+      <h3 id="form-judul">Tambah transaksi</h3>
+      <div class="field">
+        <label for="f-tanggal">Tanggal</label>
+        <input type="date" id="f-tanggal" name="tanggal" required>
+      </div>
+      <div class="field">
+        <label for="f-ket">Keterangan</label>
+        <input type="text" id="f-ket" name="keterangan" maxlength="80" placeholder="Contoh: Belanja sayur di pasar" required>
+      </div>
+      <div class="field">
+        <label for="f-jenis">Jenis</label>
+        <select id="f-jenis" name="jenis">
+          <option value="keluar">Pengeluaran</option>
+          <option value="masuk">Pemasukan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-kategori">Kategori</label>
+        <select id="f-kategori" name="kategori"></select>
+      </div>
+      <div class="field">
+        <label for="f-jumlah">Jumlah (Rp)</label>
+        <input type="number" id="f-jumlah" name="jumlah" min="1" step="1" inputmode="numeric" placeholder="150000" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="btn-simpan-transaksi">Simpan</button>
+        <button type="button" class="btn btn-ghost" id="btn-batal-edit" hidden>Batal</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="filter-bar card no-print" role="search">
+      <div class="field">
+        <label for="filter-bulan">Bulan</label>
+        <select id="filter-bulan">
+          <option value="semua">Semua bulan</option>
+          <option value="2026-11">November 2026</option>
+          <option value="2026-10">Oktober 2026</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filter-kategori">Kategori</label>
+        <select id="filter-kategori">
+          <option value="semua">Semua kategori</option>
+        </select>
+      </div>
+      <div class="field field-grow">
+        <label for="filter-cari">Cari keterangan</label>
+        <input type="search" id="filter-cari" placeholder="Misal: pasar, bensin, sekolah">
+      </div>
+      <div class="field">
+        <label for="filter-jenis">Jenis</label>
+        <select id="filter-jenis">
+          <option value="semua">Masuk &amp; keluar</option>
+          <option value="keluar">Pengeluaran</option>
+          <option value="masuk">Pemasukan</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-scroll">
+        <table class="data-table" id="tabel-transaksi">
+          <caption class="sr-only">Daftar transaksi sesuai saringan</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tanggal</th>
+              <th scope="col">Keterangan</th>
+              <th scope="col">Kategori</th>
+              <th scope="col" class="num">Jumlah</th>
+              <th scope="col" class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-transaksi"></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="table-foot"></p>
+    </div>
+  </section>
+
+  <!-- ANGGARAN -->
+  <section id="anggaran" class="panel" aria-labelledby="judul-anggaran" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="judul-anggaran">Anggaran bulanan per kategori</h2>
+        <p class="muted">Ubah batas dengan mengetik di kolom batas. Peringatan muncul saat pengeluaran melewati batas.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="budget-list" id="budget-list"></div>
+      <div class="budget-total" id="budget-total"></div>
+      <p class="muted small">Batas anggaran berlaku umum untuk setiap bulan; angka terpakai mengikuti bulan aktif.</p>
+    </div>
+  </section>
+
+  <!-- 50/30/20 -->
+  <section id="rasio" class="panel" aria-labelledby="judul-rasio" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="judul-rasio">Aturan 50/30/20</h2>
+        <p class="muted">Pengeluaran dikelompokkan otomatis dari kategori: Kebutuhan, Keinginan, dan Tabungan, dihitung dari pemasukan <strong id="rasio-bulan">November 2026</strong>.</p>
+      </div>
+    </div>
+    <div class="ratio-grid" id="ratio-grid"></div>
+    <div class="card advice-card">
+      <h3>Saran</h3>
+      <p id="rasio-saran" class="advice-text">&nbsp;</p>
+      <p class="muted small" id="rasio-dasar">&nbsp;</p>
+    </div>
+    <div class="card">
+      <h3>Rincian kelompok</h3>
+      <div class="table-scroll">
+        <table class="data-table compact">
+          <thead>
+            <tr><th scope="col">Kelompok</th><th scope="col">Kategori</th><th scope="col" class="num">Jumlah</th><th scope="col" class="num">Porsi</th></tr>
+          </thead>
+          <tbody id="tbody-rasio"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUJUAN -->
+  <section id="tujuan" class="panel" aria-labelledby="judul-tujuan" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="judul-tujuan">Tujuan tabungan</h2>
+        <p class="muted">Setiap setoran langsung tercatat sebagai transaksi kategori Tabungan.</p>
+      </div>
+    </div>
+    <div class="goal-grid" id="goal-grid"></div>
+  </section>
+
+  <!-- LAPORAN -->
+  <section id="laporan" class="panel" aria-labelledby="judul-laporan" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="judul-laporan">Laporan bulanan</h2>
+        <p class="muted">Perbandingan pengeluaran November 2026 dengan Oktober 2026.</p>
+      </div>
+      <div class="head-actions no-print">
+        <button type="button" class="btn btn-ghost" id="btn-cetak">Cetak laporan</button>
+        <button type="button" class="btn btn-ghost" id="btn-csv-laporan">Ekspor CSV laporan</button>
+      </div>
+    </div>
+
+    <div class="print-only print-head">
+      <h3>Laporan Keuangan Keluarga Mahendra</h3>
+      <p>November 2026 &middot; disusun dari catatan anggaran rumah tangga</p>
+    </div>
+
+    <div class="card">
+      <h3>Pengeluaran per kategori: November vs Oktober</h3>
+      <div class="chart-wrap">
+        <canvas id="grafik" role="img" aria-label="Grafik batang pengeluaran per kategori November dan Oktober 2026"></canvas>
+      </div>
+      <ul class="legend" aria-hidden="true">
+        <li><span class="swatch swatch-nov"></span> November 2026</li>
+        <li><span class="swatch swatch-okt"></span> Oktober 2026</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Tabel selisih</h3>
+      <div class="table-scroll">
+        <table class="data-table" id="tabel-selisih">
+          <thead>
+            <tr>
+              <th scope="col">Kategori</th>
+              <th scope="col" class="num">November</th>
+              <th scope="col" class="num">Oktober</th>
+              <th scope="col" class="num">Selisih</th>
+              <th scope="col" class="num">Perubahan</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-selisih"></tbody>
+          <tfoot id="tfoot-selisih"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tiga hal yang perlu diperhatikan</h3>
+      <ol class="notes-list" id="catatan-laporan"></ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data contoh keluarga fiktif. Semua perubahan disimpan di <strong>localStorage</strong> peramban ini; tidak ada data yang dikirim ke mana pun.</p>
+    <p class="no-print"><button type="button" class="btn btn-link" id="btn-reset">Kembalikan ke data contoh</button></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
